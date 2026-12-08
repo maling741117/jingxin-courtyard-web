@@ -56,7 +56,7 @@
 		reportProgress();
 	}
 
-	async function readWithProgress(response, expectedSize) {
+	async function readWithProgress(response, expectedSize, controller) {
 		const reader = response.body?.getReader();
 		if (!reader) {
 			const buffer = await response.arrayBuffer();
@@ -67,9 +67,16 @@
 		let received = 0;
 		let sessionBytes = 0;
 		let reportedBytes = 0;
+		let idleTimer = null;
+		const armIdleTimer = () => {
+			clearTimeout(idleTimer);
+			idleTimer = setTimeout(() => controller.abort(), 25000);
+		};
 		try {
 			while (true) {
+				armIdleTimer();
 				const { value, done } = await reader.read();
+				armIdleTimer();
 				if (done) {
 					break;
 				}
@@ -89,6 +96,8 @@
 		} catch (error) {
 			addLoaded(-reportedBytes);
 			throw error;
+		} finally {
+			clearTimeout(idleTimer);
 		}
 		if (received !== expectedSize) {
 			addLoaded(-reportedBytes);
@@ -114,6 +123,15 @@
 		await Promise.all(workers);
 	}
 
+	async function fetchWithTimeout(url, options, controller) {
+		const connectTimer = setTimeout(() => controller.abort(), 20000);
+		try {
+			return await nativeFetch(url, options);
+		} finally {
+			clearTimeout(connectTimer);
+		}
+	}
+
 	async function loadChunks(url, name, payload) {
 		const chunks = [];
 		for (let start = 0; start < payload.size; start += chunkSize) {
@@ -127,19 +145,22 @@
 		await runPool(chunks, requestsPerPayload, async (chunk, index) => {
 			let lastError = null;
 			for (let attempt = 1; attempt <= 3; attempt += 1) {
+				const controller = new AbortController();
 				try {
 					const chunkUrl = new URL(`chunks/${name}.${String(index).padStart(3, "0")}`, url);
-					chunkUrl.searchParams.set("bundle", "111");
-					const response = await nativeFetch(chunkUrl, {
+					chunkUrl.searchParams.set("bundle", "113");
+					const response = await fetchWithTimeout(chunkUrl, {
 						cache: "force-cache",
-					});
+						signal: controller.signal,
+					}, controller);
 					if (!response.ok) {
 						throw new Error(`HTTP ${response.status}`);
 					}
-					parts[index] = await readWithProgress(response, chunk.size);
+					parts[index] = await readWithProgress(response, chunk.size, controller);
 					return;
 				} catch (error) {
 					lastError = error;
+					controller.abort();
 					if (attempt < 3) {
 						await new Promise((resolve) => setTimeout(resolve, attempt * 700));
 					}
@@ -173,7 +194,7 @@
 		}
 		if (!loading.has(name)) {
 			const versionedUrl = new URL(requestUrl.href);
-			versionedUrl.searchParams.set("bundle", "111");
+			versionedUrl.searchParams.set("bundle", "113");
 			loading.set(name, loadPayload(name, versionedUrl.href, payload));
 		}
 		return loading.get(name);
