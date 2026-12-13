@@ -11,7 +11,7 @@
 			type: "application/wasm",
 		},
 		"index.pck": {
-			size: 22295300,
+			size: 237101888,
 			type: "application/octet-stream",
 		},
 	};
@@ -148,7 +148,7 @@
 				const controller = new AbortController();
 				try {
 					const chunkUrl = new URL(`chunks/${name}.${String(index).padStart(3, "0")}`, url);
-					chunkUrl.searchParams.set("bundle", "122");
+					chunkUrl.searchParams.set("bundle", "123");
 					const response = await fetchWithTimeout(chunkUrl, {
 						cache: "force-cache",
 						signal: controller.signal,
@@ -194,7 +194,7 @@
 		}
 		if (!loading.has(name)) {
 			const versionedUrl = new URL(requestUrl.href);
-			versionedUrl.searchParams.set("bundle", "122");
+			versionedUrl.searchParams.set("bundle", "123");
 			loading.set(name, loadPayload(name, versionedUrl.href, payload));
 		}
 		return loading.get(name);
