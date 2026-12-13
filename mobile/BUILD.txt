@@ -1,0 +1,73 @@
+静心小院手机网页
+
+公开地址：https://maling741117.github.io/jingxin-courtyard-web/mobile/
+构建时私有仓库 HEAD：41c6d75a61e0535e51b41213db5a94b31c8f801e
+场景代码来自 045983f3554d762e09aba5b21ecb9e6dd30e52b0，另加手机压缩改动。
+渲染：gl_compatibility / WebGL，与原来的手机和触屏网页相同。
+
+压缩办法：
+- 不打包桌面写实模型、扫描贴图和桌面场景脚本。手机仍走基线庭院。
+- 基线贴图缩到 1024 或 512，再用有损压缩打进资源包，避免桌面显存压缩格式。
+- 清晨天空缩到 512 宽。庭院、佛堂、树和荷花仍由基线几何体搭建。
+- 吟唱整段保留，从 48 kHz 立体声 192 kbps 压成 22.05 kHz 单声道 48 kbps，放进首屏资源包。
+- 引擎仍是 Godot 4.7.2 官方无线程网页模板。
+
+下载体积（字节）：
+- 线上桌面页 index.pck：237101888，gzip 传输约 222149244
+- 线上桌面页 index.wasm：39514754，gzip 传输约 10254834
+- 手机 index.pck：9502624，gzip -9 约 8687166
+- 手机 index.wasm：39514754，gzip -9 约 10084297
+- 手机吟唱已包含在 index.pck 里。
+
+资源包里体积较大的类型：
+- .mp3str: 6339671
+- .ctex: 2703098
+- .fontdata: 205340
+- .gdc: 184730
+- .gdshader: 22941
+- .scn: 10974
+- .import: 8330
+- .bin: 4031
+- .json: 3120
+- .remap: 2049
+- .binary: 1305
+- .cfg: 763
+
+资源包里最大的文件：
+- 6339671 .godot/imported/puxian_vow_chant.mp3-a3f12539a94ad83fef372c0f6d86cead.mp3str
+- 699104 .godot/imported/dawn_zen.hdr-3c4c533417768edd6affb39b4114a803.ctex
+- 242796 .godot/imported/worn_wood_normal.webp-66c8a8fde0ce0cf533e02340bf056b6e.ctex
+- 211810 .godot/imported/worn_wood_ao.webp-89da5aafd56af8e062f164aae4a16aab.ctex
+- 197402 .godot/imported/fallen_leaves_albedo.webp-19cef59194ae78f9a1a16bce32952fab.ctex
+- 196629 .godot/imported/zen_ui.ttf-c8e800585a18af2097585389094b13fd.fontdata
+- 195332 .godot/imported/moss_albedo.webp-dfa734b5b763c5e5ab00c574b95fe7fb.ctex
+- 180064 .godot/imported/ancient_bark_normal.webp-652655c8dbd75d0f6c403637fce08c03.ctex
+- 138282 .godot/imported/leaf_canopy_ao.webp-55ccd6b199d22160618649ed8ac0143d.ctex
+- 97011 scripts/world/courtyard_builder.gdc
+- 78398 .godot/imported/leaf_canopy_albedo.webp-5d39124f5ddf7ae4ab3adc2a1cff260e.ctex
+- 74708 .godot/imported/blue_stone_normal.webp-5d966d370e49eac8a7ad132c822d1ad1.ctex
+- 73516 .godot/imported/leaf_canopy_normal.webp-fbdaad2fb807cb744ea27d733c540366.ctex
+- 68348 .godot/imported/dark_roof_roughness.webp-e71f1658cf8a1e87ac3386579d536691.ctex
+- 61906 .godot/imported/moss_normal.webp-ad4a63586b609f82468b790f5debe58e.ctex
+- 54196 .godot/imported/worn_wood_roughness.webp-0a3b4e37720bdcb2be37e00f5df6f38f.ctex
+- 49082 .godot/imported/blue_stone_roughness.webp-deb49569e4fb462482fee3d8499aa60c.ctex
+- 47404 .godot/imported/dark_roof_normal.webp-7ca7ca6c313e2d235cc062c5b04c4b7e.ctex
+- 46585 scripts/ui/game_ui.gdc
+- 41350 .godot/imported/moss_ao.webp-5767ba7af02fb327ec77bfee378a0f5d.ctex
+- 30848 .godot/imported/dark_roof_ao.webp-32b2133befe4cc5c832cdb3bd7a983e0.ctex
+- 28550 .godot/imported/woven_fabric_normal.webp-b9547baaedfcf352353b2166f73d1074.ctex
+- 28320 .godot/imported/worn_wood_albedo.webp-9015a14471cd460af7fe914839561c83.ctex
+- 26708 .godot/imported/ancient_bark_roughness.webp-484ace75c890acc421b94fd8e98fb214.ctex
+- 25654 .godot/imported/ancient_bark_albedo.webp-b561a375f7b9c688705886d2a7cceab1.ctex
+
+这一版没有包含 Mac「静心小院新版.app」里尚未提交的本地修改。
+仓库这一提交中，佛堂书架、树、草和荷花是基线场景里的样子；
+计数簿顶部的「磕头（大拜）」和「静坐」仍是自动同步的固定项，没有归零按钮。
+手机页不加载桌面扫描模型，所以也不包含只做在桌面写实层里的树和草。
+
+
+测试（不是真机）：
+- 环境：本机无界面 Chrome，SwiftShader WebGL2，视口 844×390，触屏，Android Chrome 标识。
+- 不限速、本机回环：从打开页面到入院画面 9.7 秒。随后按回车进入庭院，能看到树、佛堂、荷花和茶席。
+- 模拟慢速 4G（下行 1.6 Mbps，延迟 150 ms）：到入院画面 102 秒。传输量约为 wasm 10.1 MB 加资源包 8.7 MB。
+- 没有在真实手机上打开。按同样 1.6 Mbps 估算，线上桌面页约 232 MB 的 gzip 传输大约要 18 分钟，这一次没有把那 232 MB 再下完一遍。

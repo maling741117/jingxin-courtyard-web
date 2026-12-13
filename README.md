@@ -6,7 +6,11 @@
 
 ## 在线地址
 
-https://maling741117.github.io/jingxin-courtyard-web/
+桌面网页：https://maling741117.github.io/jingxin-courtyard-web/
+
+手机轻量版：https://maling741117.github.io/jingxin-courtyard-web/mobile/
+
+手机页的二维码在 `mobile/qr.png`。`mobile/` 里只有这一版网页文件，不替换根目录的桌面网页，也不包含 Godot 源码。
 
 ## 这一版
 
@@ -17,8 +21,8 @@ https://maling741117.github.io/jingxin-courtyard-web/
 
 ## 手机使用
 
-1. 打开上面的地址。
-2. 等待网页游戏加载。
-3. 建议横屏游玩。
+1. 打开手机轻量版：https://maling741117.github.io/jingxin-courtyard-web/mobile/
+2. 等待网页游戏加载。建议横屏。
+3. 根地址仍是桌面网页，资源包大约 226 MB，手机打开会慢很多。
 
 源码与网页发行文件分开保存。
