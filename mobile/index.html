@@ -99,6 +99,7 @@ html, body {
 	width: 100%;
 	height: 100%;
 	margin: 0;
+	padding: 0;
 	background: #111813;
 	overflow: hidden;
 	touch-action: none;
@@ -106,17 +107,8 @@ html, body {
 	-webkit-user-select: none;
 	user-select: none;
 }
-body {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
 #canvas {
 	display: block;
-	width: min(100vw, calc(100dvh * 16 / 9)) !important;
-	height: min(100dvh, calc(100vw * 9 / 16)) !important;
-	max-width: 100vw;
-	max-height: 100dvh;
 	touch-action: none;
 }
 #status {
@@ -163,7 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":3526172,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":3526218,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
